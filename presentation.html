@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>presentation</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<h1 id="лабораторная-работа-12">Лабораторная работа №12</h1>
+<h2 id="программирование-в-командном-процессоре-ос-unix-bash">Программирование
+в командном процессоре ОС UNIX (bash)</h2>
+<p><strong>Студент:</strong> СЕРЕТА Мусса<br />
+<strong>Группа:</strong> НПИбд-02-25<br />
+<strong>Студенческий билет:</strong> 1032254979<br />
+<strong>Дата:</strong> 2026</p>
+<hr />
+<h2 id="цель-работы">Цель работы</h2>
+<p>Освоить основы программирования в командной оболочке bash:</p>
+<ul>
+<li>переменные и массивы</li>
+<li>арифметические операции</li>
+<li>управляющие конструкции (<code>if</code>, <code>for</code>,
+<code>while</code>, <code>case</code>)</li>
+<li>создание скриптов с параметрами</li>
+<li>работа с файловой системой</li>
+</ul>
+<hr />
+<h2 id="скрипт-1-резервное-копирование-самого-себя">Скрипт 1 : Резервное
+копирование самого себя</h2>
+<p><strong>Функционал:</strong> - Копирует свой исходный код -
+Архивирует с помощью <code>tar</code> - Сохраняет в
+<code>~/lab12/backup/</code> - Добавляет временную метку</p>
+<p><strong>Команда запуска:</strong> ``` ./backup_self.sh</p>
+<p>Скрипт 1 : Результат</p>
+<p>Скрипт 2 : Произвольное число аргументов Функционал:</p>
+<p>Принимает любое количество аргументов (&gt;10)</p>
+<p>Выводит общее количество аргументов</p>
+<p>Выводит каждый аргумент по порядку</p>
+<p>Команда запуска:</p>
+<p>./show_args.sh 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15</p>
+<p>Скрипт 2 : Результат</p>
+<p>Скрипт 3 : Аналог команды ls Функционал:</p>
+<p>Не использует ls или dir</p>
+<p>Выводит содержимое каталога</p>
+<p>Показывает права доступа</p>
+<p>Показывает тип (каталог/файл)</p>
+<p>Команда запуска:</p>
+<p>./my_ls.sh /home/msereta/lab12</p>
+<p>Скрипт 3 : Результат</p>
+<p>Скрипт 4 : Подсчёт файлов по расширению Функционал:</p>
+<p>Принимает расширение и каталог</p>
+<p>Подсчитывает количество файлов с указанным расширением</p>
+<p>Работает рекурсивно (включая подкаталоги)</p>
+<p>Команда запуска:</p>
+<p>./count_ext.sh .txt ~/lab12</p>
+<p>Скрипт 4 : Результат</p>
+<p>Контрольные вопросы (основные) Вопрос Ответ Что такое shell?
+Программа для взаимодействия с ОС Примеры shell sh, bash, csh, ksh, zsh
+POSIX Стандарт совместимости Unix-систем Переменные name=value,
+использование $name Массивы arr=(a b c), доступ ${arr[0]} Контрольные
+вопросы (продолжение) Вопрос Ответ let и read Арифметика / ввод
+пользователя (( )) Арифметическое вычисление Метасимволы * ? [ ] { } |
+&gt; &lt; &amp; ; $  ’ ” Экранирование *, ’<em>’, “</em>” Стандартные
+переменные HOME, PATH, USER, PWD, PS1 Контрольные вопросы (специальные
+переменные) Переменная Назначение $0 Имя скрипта $1..<span class="math inline">9<em>П</em><em>о</em><em>з</em><em>и</em><em>ц</em><em>и</em><em>о</em><em>н</em><em>н</em><em>ы</em><em>е</em><em>п</em><em>а</em><em>р</em><em>а</em><em>м</em><em>е</em><em>т</em><em>р</em><em>ы</em></span>#
+Количество параметров $@, <span class="math inline">*<em>В</em><em>с</em><em>е</em><em>п</em><em>а</em><em>р</em><em>а</em><em>м</em><em>е</em><em>т</em><em>р</em><em>ы</em></span>?
+Код возврата $$ PID процесса $! PID фонового процесса Выводы В ходе
+лабораторной работы я:</p>
+<p>✅ Научился писать скрипты на bash ✅ Реализовал резервное
+копирование с архивацией ✅ Создал аналог команды ls без использования
+ls ✅ Реализовал подсчёт файлов по расширению ✅ Изучил специальные
+переменные и метасимволы</p>
+<p>Все скрипты протестированы и работают корректно.</p>
+<p>Спасибо за внимание!</p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+*.tmp
+*.~
+*.lock*
+*.tar.gz
+*.jpg
+test*.txt
+script.sh
+backup_self.tar.gz
+image.jpg
+
+.~lock*
+
